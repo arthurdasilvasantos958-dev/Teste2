@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf4">
+  <title>Receitas da Vovó</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TELA DE CULINÁRIA -->
+  <main id="culinaryScreen">
+    <header class="site-header">
+      <div class="header-main">
+        <a class="brand" href="#" id="brandLogo" aria-label="Receitas da Vovó - início">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <path d="M17 27h30l-3 27H20z"/>
+              <path d="M23 27c-7-3-8-12-2-15 5-3 9 2 11 5 2-7 11-9 15-4 4 6-1 12-7 14"/>
+              <path d="M25 35h14M27 42h10M28 49h8"/>
+              <path d="M26 11c-1-5 4-8 8-5M38 12c2-5 7-5 10-2"/>
+            </svg>
+          </span>
+          <span class="brand-name">Receitas <b>da Vovó</b></span>
+        </a>
+
+        <form class="search-box" id="recipeSearchForm">
+          <input id="recipeSearch" type="search" placeholder="Procure uma receita, ingrediente..." aria-label="Pesquisar receitas">
+          <button type="submit">Pesquisar</button>
+        </form>
+
+        <button class="account-button" id="openAccount" aria-label="Minha conta">♙</button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <section class="banner-row" aria-label="Destaques">
+        <a class="mini-banner banner-one" href="#receitas" data-category="Ceia de Natal">
+          <span>Especial de Natal</span>
+          <strong>Ceia de Natal</strong>
+          <small>Receitas para celebrar</small>
+        </a>
+        <a class="mini-banner banner-two" href="#videos">
+          <span>Na cozinha</span>
+          <strong>Receitas especiais</strong>
+          <small>Inspire-se e prepare</small>
+        </a>
+        <a class="mini-banner banner-three" href="#populares">
+          <span>Feito com carinho</span>
+          <strong>Tudo para sua receita</strong>
+          <small>Encontre seu próximo prato</small>
+        </a>
+      </section>
+
+      <section class="hero-banner">
+        <div class="hero-copy">
+          <span class="eyebrow">Receitas que têm história</span>
+          <h1>O sabor de casa começa aqui.</h1>
+          <p>Descubra receitas deliciosas, dicas práticas e aquele carinho especial que só a cozinha da família tem.</p>
+          <a href="#receitas" class="primary-link">Explorar receitas</a>
+        </div>
+        <div class="hero-image" role="img" aria-label="Mesa com comida caseira"></div>
+      </section>
+
+      <p class="welcome-text">
+        Bem-vindo ao Receitas da Vovó! Encontre ideias para o dia a dia,
+        ocasiões especiais e momentos deliciosos em família.
+      </p>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Explore por assunto</span>
+            <h2>O que vamos preparar hoje?</h2>
+          </div>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <button class="category-tile" data-category="Massas"><span>🍝</span>Massas</button>
+          <button class="category-tile" data-category="Carnes"><span>🥩</span>Carnes</button>
+          <button class="category-tile" data-category="Aves"><span>🍗</span>Frango e aves</button>
+          <button class="category-tile" data-category="Peixes e frutos do mar"><span>🐟</span>Peixes</button>
+          <button class="category-tile" data-category="Acompanhamentos"><span>🍚</span>Acompanhamentos</button>
+          <button class="category-tile" data-category="Lanches"><span>🥪</span>Lanches</button>
+          <button class="category-tile" data-category="Doces e sobremesas"><span>🍮</span>Sobremesas</button>
+          <button class="category-tile" data-category="Bolos e tortas"><span>🍰</span>Bolos caseiros</button>
+        </div>
+      </section>
+
+      <section class="section-block" id="receitas">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Comida brasileira de verdade</span>
+            <h2>Receitas em destaque</h2>
+            <p>Comida brasileira, pratos do cotidiano e aquele gostinho de casa.</p>
+          </div>
+          <button class="text-button" id="showAllRecipes">Ver todas as receitas →</button>
+        </div>
+
+        <div class="filter-row" id="categoryFilters">
+          <button class="filter-chip active" data-filter="Todas as receitas">Todas</button>
+          <button class="filter-chip" data-filter="Massas">Massas</button>
+          <button class="filter-chip" data-filter="Carnes">Carnes</button>
+          <button class="filter-chip" data-filter="Aves">Aves</button>
+          <button class="filter-chip" data-filter="Peixes e frutos do mar">Peixes</button>
+          <button class="filter-chip" data-filter="Lanches">Lanches</button>
+          <button class="filter-chip" data-filter="Acompanhamentos">Acompanhamentos</button>
+          <button class="filter-chip" data-filter="Doces e sobremesas">Sobremesas</button>
+        </div>
+
+        <p class="results-count" id="recipeCount"></p>
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <span>🍽️</span>
+          <h3>Nenhuma receita encontrada</h3>
+          <p>Tente pesquisar por outro nome ou ingrediente.</p>
+        </div>
+      </section>
+
+      <section class="section-block video-section" id="videos">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Aprenda assistindo</span>
+            <h2>Vídeos e Shorts</h2>
+            <p>Dicas rápidas e ideias para sua próxima receita.</p>
+          </div>
+          <a class="text-button" href="https://www.youtube.com/results?search_query=receitas+faceis" target="_blank" rel="noopener">Mais vídeos →</a>
+        </div>
+
+        <div class="video-grid">
+          <a class="video-card" href="https://www.youtube.com/results?search_query=receitas+faceis+para+o+dia+a+dia" target="_blank" rel="noopener">
+            <div class="video-thumb video-thumb-one"><span class="play-icon">▶</span><small>VÍDEO</small></div>
+            <h3>Receitas fáceis para o dia a dia</h3>
+            <p>Ideias práticas para cozinhar em casa.</p>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/results?search_query=dicas+de+cozinha" target="_blank" rel="noopener">
+            <div class="video-thumb video-thumb-two"><span class="play-icon">▶</span><small>SHORTS</small></div>
+            <h3>Dicas que facilitam na cozinha</h3>
+            <p>Pequenos truques para suas receitas.</p>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/results?search_query=sobremesas+faceis" target="_blank" rel="noopener">
+            <div class="video-thumb video-thumb-three"><span class="play-icon">▶</span><small>SHORTS</small></div>
+            <h3>Sobremesas para surpreender</h3>
+            <p>Aprenda preparos deliciosos.</p>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/results?search_query=bolos+caseiros" target="_blank" rel="noopener">
+            <div class="video-thumb video-thumb-four"><span class="play-icon">▶</span><small>VÍDEO</small></div>
+            <h3>Segredos dos bolos caseiros</h3>
+            <p>Dicas para acertar no preparo.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-block" id="populares">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">As queridinhas</span>
+            <h2>Receitas mais populares</h2>
+            <p>Receitas que fazem sucesso na cozinha.</p>
+          </div>
+        </div>
+        <div class="popular-grid" id="popularGrid"></div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <a href="#" class="footer-brand" id="footerBrand">♨ Receitas da Vovó</a>
+      <p>Receitas feitas com carinho, para compartilhar bons momentos.</p>
+      <small>© <span id="currentYear"></span> Receitas da Vovó</small>
+      <div class="footer-utility-links">
+        <button type="button" id="openSupport">Espaço de apoio</button>
+        <button type="button" id="openTerms">Termos de Uso e Privacidade</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- TELA DE APOIO -->
+  <main id="supportScreen" class="hidden">
+    <header class="support-header">
+      <button class="back-button" id="backToCulinary">← Voltar às receitas</button>
+      <div class="support-brand" id="supportBrand">Receitas da Vovó</div>
+      <button class="quick-exit" id="quickExit">Saída rápida</button>
+    </header>
+
+    <section class="support-content">
+      <div class="support-intro">
+        <span class="eyebrow">Um espaço de acolhimento</span>
+        <h1>Você não precisa lidar com tudo sozinho.</h1>
+        <p>Este espaço reúne orientações gerais e caminhos para buscar ajuda e apoio.</p>
+      </div>
+
+      <div class="support-layout">
+        <section class="support-panel">
+          <h2>Como podemos orientar você?</h2>
+          <p>Escolha um assunto para visualizar informações gerais.</p>
+          <div class="guidance-options" id="guidanceOptions">
+            <button data-guidance="conversa">Preciso conversar</button>
+            <button data-guidance="seguranca">Quero informações sobre segurança</button>
+            <button data-guidance="ajuda">Quero encontrar ajuda</button>
+          </div>
+          <div class="guidance-answer">
+            <h3 id="guidanceTitle">Orientações</h3>
+            <p id="guidanceText">Selecione um dos assuntos acima para receber informações.</p>
+          </div>
+        </section>
+
+        <section class="support-panel chat-panel">
+          <h2>Espaço de conversa</h2>
+          <p class="demo-notice">Atendimento demonstrativo: esta conversa é automática e não é acompanhada por um profissional.</p>
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="chat-message assistant-message">Olá! Posso apresentar orientações gerais e indicar canais de apoio. Não compartilhe dados pessoais por aqui. Como posso ajudar?</div>
+          </div>
+          <div class="chat-quick-options" id="chatQuickOptions">
+            <button type="button" data-message="Quero conhecer canais de apoio.">Canais de apoio</button>
+            <button type="button" data-message="Preciso de orientações gerais.">Orientações gerais</button>
+          </div>
+          <p class="privacy-reminder">Não informe nome completo, endereço, telefone, documentos ou detalhes que identifiquem você. As mensagens não são enviadas a uma equipe.</p>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Digite sua mensagem..." autocomplete="off" required>
+            <button type="submit">Enviar</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- ACESSO À ÁREA DE ORIENTAÇÃO -->
+      <section class="report-entry-panel">
+        <div>
+          <span class="eyebrow">Precisa de orientação?</span>
+          <h2>Área de orientação</h2>
+          <p>Veja informações gerais sobre situações delicadas e caminhos para buscar ajuda.</p>
+        </div>
+        <button type="button" class="primary-button" id="openReport">Acessar área de orientação</button>
+      </section>
+
+      <!-- ÁREA DE ORIENTAÇÃO: FORMULÁRIO DEMONSTRATIVO -->
+      <section class="support-panel report-panel hidden" id="reportSection">
+        <button type="button" class="report-back-button" id="backToSupport">← Voltar ao espaço de apoio</button>
+        <div class="report-heading">
+          <span class="eyebrow">Espaço de orientação</span>
+          <h2>Registro demonstrativo de ocorrência</h2>
+          <p>Este formulário é apenas uma demonstração de interface. Ele não registra, envia ou encaminha denúncias reais.</p>
+        </div>
+
+        <form id="reportForm" class="report-form">
+          <label for="reportCategory">Sobre qual assunto você gostaria de receber orientação?</label>
+          <select id="reportCategory" required>
+            <option value="">Selecione um assunto</option>
+            <option value="violencia">Violência ou ameaça</option>
+            <option value="discriminacao">Discriminação ou preconceito</option>
+            <option value="assedio">Assédio ou constrangimento</option>
+            <option value="direitos">Violação de direitos</option>
+            <option value="outro">Outro assunto</option>
+          </select>
+
+          <label for="reportDescription">Descrição geral (opcional)</label>
+          <textarea id="reportDescription" rows="5" maxlength="500" placeholder="Não inclua nomes, endereços, telefones, documentos ou detalhes que identifiquem alguém."></textarea>
+
+          <p class="privacy-reminder">Não informe dados pessoais seus ou de outras pessoas. O conteúdo digitado não será salvo nem enviado.</p>
+          <button type="submit" class="primary-button">Visualizar registro demonstrativo</button>
+          <p id="reportMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="emergency-panel">
+        <h2>Canais de ajuda no Brasil</h2>
+        <div class="emergency-grid">
+          <div><strong>190</strong><span>Polícia Militar</span></div>
+          <div><strong>192</strong><span>SAMU</span></div>
+          <div><strong>180</strong><span>Central de Atendimento à Mulher</span></div>
+          <div><strong>100</strong><span>Disque Direitos Humanos</span></div>
+        </div>
+        <p>Em uma situação de perigo imediato, procure um adulto de confiança e acione o serviço de emergência adequado.</p>
+      </section>
+    </section>
+
+    <footer class="support-footer">
+      <button id="footerBackButton">Voltar para Receitas da Vovó</button>
+      <p>Informações gerais. Este espaço não substitui atendimento profissional.</p>
+      <small>© <span id="supportYear"></span> Receitas da Vovó</small>
+    </footer>
+  </main>
+
+  <!-- MODAL DE RECEITA -->
+  <dialog id="recipeDialog" class="app-dialog">
+    <button class="dialog-close" id="closeRecipeDialog" aria-label="Fechar">×</button>
+    <div id="recipeDetails"></div>
+  </dialog>
+
+  <!-- PERSONALIZAÇÃO DO PERFIL -->
+  <dialog id="accountDialog" class="app-dialog account-dialog">
+    <button class="dialog-close" id="closeAccountDialog" aria-label="Fechar">×</button>
+    <span class="eyebrow">Sua experiência na cozinha</span>
+    <h2 id="accountTitle">Vamos personalizar suas receitas?</h2>
+    <p>Você precisa de ajuda para aprender a cozinhar? Conte um pouquinho sobre seus objetivos.</p>
+    <form id="accountForm" class="profile-form">
+      <label for="profileName">Como podemos chamar você?</label>
+      <input id="profileName" type="text" maxlength="30" placeholder="Seu nome ou apelido" required>
+      <label for="profileSkill">Como você avalia seus conhecimentos culinários?</label>
+      <select id="profileSkill" required>
+        <option value="iniciante">Estou começando do zero</option>
+        <option value="basico">Já sei preparar algumas receitas</option>
+        <option value="intermediario">Quero aprimorar o que já sei</option>
+      </select>
+      <label for="profilePlace">Onde pretende cozinhar?</label>
+      <select id="profilePlace" required>
+        <option value="casa">Em casa</option>
+        <option value="trabalho">No trabalho</option>
+        <option value="outro">Em outros lugares</option>
+      </select>
+      <label for="profileAudience">Para quem você costuma cozinhar?</label>
+      <select id="profileAudience" required>
+        <option value="mim">Para mim</option>
+        <option value="familia">Para minha família</option>
+        <option value="amigos">Para amigos e outras pessoas</option>
+        <option value="todos">Um pouco de cada</option>
+      </select>
+      <button class="primary-button" type="submit">Personalizar meu feed</button>
+    </form>
+    <p id="accountMessage" class="form-message" aria-live="polite"></p>
+    <p class="demo-notice">Protótipo demonstrativo: as preferências ficam salvas somente neste navegador. Não informe CPF, senha ou outros dados sensíveis.</p>
+  </dialog>
+
+  <!-- ACEITE OBRIGATÓRIO DOS TERMOS -->
+  <dialog id="termsDialog" class="app-dialog terms-dialog">
+    <span class="eyebrow">Antes de começar</span>
+    <h2>Termos de Uso e Política de Privacidade</h2>
+    <div class="terms-content">
+      <h3>Como o site funciona</h3>
+      <p>O Receitas da Vovó é um projeto demonstrativo de receitas e informações gerais. As funcionalidades podem ser alteradas durante o desenvolvimento.</p>
+      <h3>Dados e privacidade</h3>
+      <p>O perfil solicita apenas nome ou apelido e preferências culinárias. Essas informações são armazenadas localmente no navegador por meio do armazenamento do próprio dispositivo. Não há cadastro em servidor, autenticação segura ou envio dos dados para uma equipe. Evite usar dados pessoais reais.</p>
+      <h3>Espaço de apoio</h3>
+      <p>O espaço de apoio apresenta orientações gerais e contatos públicos. Não é serviço oficial de denúncia, não é monitorado por profissionais e não recebe nem encaminha ocorrências. Em emergência, procure ajuda presencial e os serviços oficiais.</p>
+      <h3>Limitações</h3>
+      <p>As receitas e orientações são informativas. Confira ingredientes, alergênicos e cuidados de preparo. Este protótipo não substitui orientação profissional, jurídica, médica ou atendimento de emergência.</p>
+      <h3>Seu controle</h3>
+      <p>Você pode deixar de usar o site a qualquer momento e apagar os dados locais limpando os dados do site no navegador.</p>
+    </div>
+    <label class="terms-check"><input type="checkbox" id="acceptTerms"> Li e aceito os Termos de Uso e a Política de Privacidade.</label>
+    <p id="termsMessage" class="form-message" aria-live="polite">O aceite é necessário para continuar usando o protótipo.</p>
+    <div class="terms-actions">
+      <button type="button" class="text-button" id="rejectTerms">Não aceito</button>
+      <button type="button" class="primary-button" id="acceptTermsButton">Aceitar e continuar</button>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>
